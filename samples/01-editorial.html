@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jia — Editorial</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f4efe6;color:#201d18;font-family:Georgia,"Noto Serif KR",serif;line-height:1.75}
+img{display:block;max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px}
+nav{border-bottom:1px solid #ddd2bf}nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px;font-family:system-ui,sans-serif;font-size:.85rem}
+nav .brand{font-weight:700}nav a{color:#6b6254;text-decoration:none;margin-left:18px}
+.kick{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:#b06a3c;font-family:system-ui,sans-serif}
+section{padding:60px 0;border-bottom:1px solid #e3d9c8}
+.hero{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.hero .txt{flex:1;min-width:260px}
+h1{font-size:3.6rem;font-weight:400;font-style:italic;letter-spacing:-.02em;margin:10px 0 2px;line-height:1}
+.role{font-size:1.2rem;color:#6b6254}
+.lead{font-size:1.1rem;margin-top:18px;color:#403a30}
+.photo{width:220px;height:270px;border-radius:6px;object-fit:cover;filter:grayscale(.1);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.btns{margin-top:24px;font-family:system-ui,sans-serif}
+.btn{display:inline-block;padding:10px 20px;border-radius:4px;font-size:.9rem;font-weight:600;text-decoration:none;margin-right:10px}
+.btn.p{background:#b06a3c;color:#fff}.btn.g{border:1px solid #c8bca8;color:#403a30}
+h2{font-family:system-ui,sans-serif;font-size:.82rem;letter-spacing:.25em;text-transform:uppercase;color:#b06a3c;margin-bottom:22px}
+.skills span{font-style:italic;font-size:1.1rem}
+.exp{margin-bottom:18px}.exp .co{font-size:1.25rem;font-style:italic}.exp .d{color:#6b6254}.exp .p{font-size:.8rem;color:#9a8f7c;font-family:system-ui,sans-serif}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pc{background:#fbf7f0;border:1px solid #e3d9c8;border-radius:8px;overflow:hidden}
+.pc img{width:100%;height:150px;object-fit:cover}.pc .b{padding:16px}
+.pc h3{font-size:1.15rem;font-style:italic}.pc p{font-size:.92rem;color:#5c5446}.pc .t{font-family:system-ui,sans-serif;font-size:.72rem;color:#b06a3c;margin-top:8px}
+.sample{font-family:system-ui,sans-serif;font-size:.68rem;background:#efe3d0;color:#8a6a3a;padding:2px 7px;border-radius:4px;letter-spacing:.05em}
+a{color:#b06a3c}
+footer{padding:30px 0;text-align:center;color:#9a8f7c;font-family:system-ui,sans-serif;font-size:.8rem}
+@media(max-width:560px){.pg{grid-template-columns:1fr}h1{font-size:2.8rem}}
+</style></head><body>
+<nav><div class="wrap"><span class="brand">jia</span><div><a href="#about">소개</a><a href="#skills">기술</a><a href="#work">경력</a><a href="#projects">프로젝트</a><a href="#contact">연락처</a></div></div></nav>
+<header><div class="wrap"><section class="hero" style="border:none">
+<div class="txt"><div class="kick">Portfolio</div><h1>jia</h1><div class="role">Unity 클라이언트 개발자</div>
+<p class="lead">C#과 Unity로 모바일 게임 클라이언트를 만들어온 개발자입니다. UI·인게임 로직·서버 연동·SDK 통합 경험이 있습니다.</p>
+<div class="btns"><a class="btn p" href="#projects">프로젝트 보기</a><a class="btn g" href="https://github.com/jia-lio">GitHub</a></div></div>
+<img class="photo" src="https://placehold.co/220x270/e8dcc6/9a8f7c?text=PHOTO" alt="프로필 사진 자리"></section></div></header>
+<section id="about"><div class="wrap"><h2>About</h2>
+<p class="lead" style="margin:0">탄탄한 기본기 위에 안정적이고 효율적인 코드를 지향합니다. 라이브 서비스 운영과 Cocos·Unity 포팅, 여러 SDK 연동 경험이 있습니다.</p></div></section>
+<section id="skills"><div class="wrap"><h2>Skills</h2><p class="skills"><span>Unity</span> · <span>C#</span> · <span>C++</span> · <span>Cocos</span> · <span>SDK 연동</span> · <span>Git</span></p></div></section>
+<section id="work"><div class="wrap"><h2>Experience</h2>
+<div class="exp"><div class="co">타이니셀</div><div class="p">기간 입력</div><div class="d">Cocos·Unity 포팅 및 여러 SDK 연동</div></div>
+<div class="exp"><div class="co">슈퍼에이트</div><div class="p">기간 입력</div><div class="d">Unity 모바일 게임 라이브 서비스</div></div></div></section>
+<section id="projects"><div class="wrap"><h2>Projects <span class="sample">예시 — 교체하세요</span></h2>
+<div class="pg">
+<div class="pc"><img src="https://placehold.co/400x200/d8cbb4/8a7a5c?text=Defense+Game"><div class="b"><h3>모바일 디펜스 게임</h3><p>웨이브·타워 배치 시스템, 세이브/로드 구현.</p><div class="t">Unity · C#</div></div></div>
+<div class="pc"><img src="https://placehold.co/400x200/d8cbb4/8a7a5c?text=In-Game+UI"><div class="b"><h3>인게임 UI 시스템</h3><p>인벤토리·상점·툴팁 UI 프레임워크.</p><div class="t">Unity · C#</div></div></div>
+<div class="pc"><img src="https://placehold.co/400x200/d8cbb4/8a7a5c?text=Data+Structures"><div class="b"><h3>자료구조·알고리즘 구현</h3><p>AI 없이 직접 구현한 링크드리스트·스택·큐·정렬.</p><div class="t">C++</div></div></div>
+</div></div></section>
+<section id="contact" style="border:none"><div class="wrap"><h2>Contact</h2>
+<p>Email &nbsp; kimgw4567@gmail.com<br>GitHub &nbsp; <a href="https://github.com/jia-lio">github.com/jia-lio</a><br>지역 &nbsp; 경기 부천</p></div></section>
+<footer>© 2026 jia · jia-lio.github.io</footer>
+</body></html>
