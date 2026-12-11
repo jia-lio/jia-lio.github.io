@@ -26,11 +26,18 @@
   img{display:block;max-width:100%}
   a{color:var(--sky);text-decoration:none}
 
+  /* page scrollbar — wide, themed */
+  html{scrollbar-width:auto;scrollbar-color:#2a3860 var(--bg)}
+  ::-webkit-scrollbar{width:16px}
+  ::-webkit-scrollbar-track{background:#0a0f1c}
+  ::-webkit-scrollbar-thumb{background:#2a3860;border-radius:8px;border:3px solid #0a0f1c;background-clip:padding-box}
+  ::-webkit-scrollbar-thumb:hover{background:var(--sky);background-clip:padding-box}
+
   .layout{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:400px 1fr;gap:56px;padding:0 48px}
 
   /* LEFT — sticky */
-  .left{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-start;padding:100px 0 60px}
-  .left .photo{width:120px;height:146px;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin-bottom:26px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .left{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;justify-content:flex-start;padding:100px 0 60px}
+  .left .photo{width:320px;height:480px;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin-bottom:26px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
   .left .tag{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
     background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .left h1{font-size:4rem;letter-spacing:-.04em;line-height:1;margin:14px 0 6px;font-weight:800}
@@ -49,6 +56,7 @@
   .block{margin-bottom:96px}
   .block h2{font-size:1.1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
   .block p{color:#c3cbdd;font-size:1.05rem}
+  .block p + p{margin-top:16px}
 
   .chips{display:flex;flex-wrap:wrap;gap:10px}
   .chip{background:var(--panel);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-weight:600;font-size:.92rem}
@@ -64,13 +72,55 @@
   @media(max-width:560px){.item{grid-template-columns:1fr;gap:4px}}
 
   .pg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .pc{display:block;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,border-color .15s}
+  .pc{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,border-color .15s}
   .pc:hover{transform:translateY(-3px);border-color:var(--sky)}
   .pc .thumb{height:120px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;letter-spacing:.02em;color:#cfe4ff;background:linear-gradient(135deg,#0e1526,#13203a)}
+  .pc .thumb img{width:100%;height:100%;object-fit:cover}
   .pc .b{padding:16px}.pc h3{font-size:1rem;color:var(--fg)}.pc p{color:var(--muted);font-size:.88rem;margin-top:5px}
   .pc .t{margin-top:10px;font-size:.74rem;color:var(--sky);font-weight:700}
-  .pc .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;font-weight:700}
+  .phint{color:var(--muted);font-size:.84rem;margin:-14px 0 20px}
   @media(max-width:560px){.pg{grid-template-columns:1fr}}
+
+  /* project modal */
+  .modal[hidden]{display:none}
+  .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:48px}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(3,6,14,.72);backdrop-filter:blur(3px)}
+  .modal-box{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:1260px;width:100%;max-height:90vh;overflow-y:auto;padding:68px 72px 72px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--muted);font-size:1.9rem;line-height:1;cursor:pointer}
+  .modal-close:hover{color:var(--fg)}
+  .m-title{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+  .m-sub{color:var(--muted);font-size:.92rem;margin-top:6px}
+  .m-meta{margin:20px 0 22px;display:flex;flex-direction:column;gap:9px}
+  .m-meta div{display:flex;gap:14px;font-size:.93rem}
+  .m-meta .mk{color:var(--muted);min-width:48px;font-weight:600}
+  .m-meta .mv{color:#c3cbdd}
+  .modal-box .chips{margin:12px 0 0}
+  .m-desc{color:#c3cbdd;font-size:1rem}
+  .m-desc + .m-desc{margin-top:10px}
+  .m-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:22px 0 4px}
+  .m-shots img{width:100%;height:240px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#0a0f1c}
+  .m-h{margin-top:24px;margin-bottom:12px;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .m-work{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .m-work li{color:#aeb7cb;font-size:.96rem;padding-left:18px;position:relative;line-height:1.6}
+  .m-work li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--sky)}
+  .m-links{margin-top:26px;display:flex;flex-wrap:wrap;gap:16px;font-size:.9rem;font-weight:700}
+  /* case study sections */
+  .m-case{margin-top:40px;padding-top:36px;border-top:1px solid var(--line)}
+  .cs-title{font-size:1.2rem;font-weight:800;letter-spacing:-.01em}
+  .cs-lead{color:var(--sky);font-weight:700;font-size:1rem;margin-top:10px}
+  .cs-problem{color:#aeb7cb;font-size:.96rem;margin-top:12px;line-height:1.7}
+  .cs-body{display:grid;grid-template-columns:1fr 400px;gap:32px;margin-top:24px;align-items:start}
+  .cs-h{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .cs-item{display:flex;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .cs-item:first-of-type{border-top:none}
+  .cs-item .ck{flex:0 0 auto;min-width:100px;text-align:center;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.84rem;color:var(--fg)}
+  .cs-item .cv{color:#aeb7cb;font-size:.95rem;line-height:1.55}
+  .cs-shot img{width:100%;border-radius:12px;border:1px solid var(--line);background:#0a0f1c}
+  .cs-shot.sm{display:flex;justify-content:center}
+  .cs-shot.sm img{width:auto;max-width:220px}
+  .cs-ph{display:flex;align-items:center;justify-content:center;text-align:center;min-height:240px;border:1px dashed #33406a;border-radius:12px;background:#0a0f1c;color:var(--muted);font-size:.88rem;line-height:1.6;padding:24px}
+  .cs-result{margin-top:20px;color:#aeb7cb;font-size:.95rem;line-height:1.65}
+  @media(max-width:720px){.cs-body{grid-template-columns:1fr}}
 
   .contact-list{list-style:none;font-size:1.05rem}
   .contact-list li{display:flex;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
@@ -95,8 +145,8 @@
   <aside class="left">
     <img class="photo" src="profile.jpg" alt="전지아 프로필 사진" />
     <span class="tag">Unity Client Developer</span>
-    <h1>jia<span class="g">.</span></h1>
-    <div class="role">전지아 · Unity 클라이언트 개발자</div>
+    <h1>전지아<span class="g">.</span></h1>
+    <div class="role">Unity 클라이언트 개발자</div>
     <p class="lead">C#과 Unity로 모바일 게임 클라이언트를 만들어온 개발자입니다. 경력 2년 6개월.</p>
     <nav class="snav">
       <a href="#about"><span class="bar"></span>About</a>
@@ -116,20 +166,15 @@
   <main class="right">
     <section class="block" id="about">
       <h2>About</h2>
-      <p>Unity 기반 모바일 게임 클라이언트 개발자입니다. Google Play 출시작 1종을 클라이언트 단독으로 개발·라이브 운영했고, 서비스가 중단된 프로젝트를 재정비해 재출시했으며, 방치형 라이브 서비스 3종을 운영했습니다. 세이브·현지화 시스템과 커스텀 DI 기반 중앙 매니저 아키텍처를 직접 설계했고, 기획자용 맵 에디터를 만들어 실제 스테이지 100개 이상 제작으로 이어졌습니다. 최근에는 개발 중이던 Unity 슬롯 게임을 중도 인수해 출시했고, AI 코딩 도구로 Cocos 기반 캐주얼 게임 10종 이상을 안정화·리스킨해 멀티 플랫폼에 출시하고 있습니다.</p>
+      <p>화려함보다 끝까지 돌아가는 견고함을 믿는 개발자입니다.<br>눈에 띄는 연출도 결국 보이지 않는 구조가 받쳐줄 때 완성된다고 생각합니다.</p>
+      <p>새로운 기능을 쌓는 것만큼, 이미 있는 것을 안정적으로 유지하고 끝까지 책임지는 일을 중요하게 여깁니다.<br>복잡하게 고민하기보다 일단 손을 대 돌아가게 만들고, 거기서 더 나은 구조를 찾아갑니다.</p>
+      <p>혼자 빨리 가기보다 다른 사람이 개발자 없이도 일할 수 있는 길을 만드는 데서 보람을 느낍니다.<br>빠르게 바뀌는 환경에서도 중심은 늘 "안정적으로, 꾸준히"에 둡니다.</p>
     </section>
 
     <section class="block" id="skills">
       <h2>Skills</h2>
       <div class="chips">
-        <span class="chip">Unity (2D / 3D)</span><span class="chip">C#</span>
-        <span class="chip">UniTask</span><span class="chip">DoTween</span>
-        <span class="chip">Addressables</span><span class="chip">VContainer</span>
-        <span class="chip">ScriptableObject</span><span class="chip">JSON 세이브</span>
-        <span class="chip">현지화 (I2 · 엑셀)</span><span class="chip">Firebase</span>
-        <span class="chip">AppLovin MAX</span><span class="chip">AppsFlyer</span>
-        <span class="chip">Unity IAP / Ads</span><span class="chip">SDK 연동 (카카오톡 · Facebook · TikTok)</span>
-        <span class="chip">Cocos Creator</span><span class="chip">AI 코딩 도구</span><span class="chip">Git</span>
+        <span class="chip">Unity</span><span class="chip">C#</span>
       </div>
     </section>
 
@@ -139,64 +184,57 @@
         <div class="when">2025.12 — 2026.10</div>
         <div>
           <div class="co">타이니셀 · 클라이언트 프로그래머</div>
-          <div class="desc">Unity 모바일 스토리 슬롯 게임을 중도 인수해 출시까지 완수. AI 코딩 도구로 Cocos 기반 캐주얼 게임 10종 이상을 안정화·리스킨해 hi5games·카카오톡·CrazyGames에 멀티 플랫폼 출시. Facebook·TikTok SDK 연동.</div>
+          <div class="desc">Unity 모바일 스토리 슬롯 게임을 중도 인수해 출시까지 완수.<br>AI 코딩 도구로 Cocos 기반 캐주얼 게임 10종 이상을 안정화·리스킨해 hi5games·카카오톡·CrazyGames에 멀티 플랫폼 출시.<br>Facebook·TikTok SDK 연동.</div>
           <div class="stack"><span>Unity</span><span>Cocos Creator</span><span>C#</span><span>SDK 연동</span><span>AI 코딩 도구</span></div>
-        </div>
-      </div>
-      <div class="item">
-        <div class="when">2023.09 — 2025.06</div>
-        <div>
-          <div class="co">슈퍼히트 · 클라이언트 프로그래머</div>
-          <div class="desc">3매치 퍼즐 '마트 소트 : 굿즈 퍼즐'을 클라이언트 단독 개발, Google Play 출시·라이브 운영. 기획자용 맵 에디터로 스테이지 100개 이상 제작. 방치형 라이브 게임 3종(타이니 퀘스트·히어로 원정대·궁수 추적자 키우기) 콘텐츠 개발·운영.</div>
-          <div class="stack"><span>Unity</span><span>C#</span><span>Zenject</span><span>UniTask</span><span>DoTween</span><span>Addressables</span><span>Firebase</span></div>
         </div>
       </div>
       <div class="item">
         <div class="when">2025.06 — 2025.11</div>
         <div>
           <div class="co">Forced · 3D 호러 (팀 프로젝트)</div>
-          <div class="desc">공백기 자기주도 팀 프로젝트 (Unity 6 / URP, 클라이언트 2명). 컷씬 시스템·3개국어 현지화·원자적 세이브 시스템·커스텀 DI·매니저 프레임워크 16종 설계 담당.</div>
+          <div class="desc">공백기 자기주도 팀 프로젝트 (Unity 6 / URP, 클라이언트 2명).<br>컷씬 시스템·3개국어 현지화·원자적 세이브 시스템·커스텀 DI·매니저 프레임워크 16종 설계 담당.</div>
           <div class="stack"><span>Unity 6</span><span>URP</span><span>C#</span><span>커스텀 DI</span></div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2023.09 — 2025.06</div>
+        <div>
+          <div class="co">슈퍼히트 · 클라이언트 프로그래머</div>
+          <div class="desc">3매치 퍼즐 '마트 소트 : 굿즈 퍼즐'을 클라이언트 단독 개발, Google Play 출시·라이브 운영.<br>기획자용 맵 에디터로 스테이지 100개 이상 제작.<br>방치형 라이브 게임 3종(타이니 퀘스트·히어로 원정대·궁수 추적자 키우기) 콘텐츠 개발·운영.</div>
+          <div class="stack"><span>Unity</span><span>C#</span><span>Zenject</span><span>UniTask</span><span>DoTween</span><span>Addressables</span><span>Firebase</span></div>
         </div>
       </div>
     </section>
 
     <section class="block" id="projects">
       <h2>Projects</h2>
+      <p class="phint">카드를 클릭하면 상세 내용이 열립니다.</p>
       <div class="pg">
-        <a class="pc" href="https://github.com/jia-lio/TripleSort_Portfolio" target="_blank" rel="noopener">
-          <div class="thumb">마트 소트 : 굿즈 퍼즐</div>
+        <div class="pc" data-key="triplesort">
+          <div class="thumb"><img src="shots/mart-1.jpg" alt="마트 소트 스크린샷" loading="lazy"></div>
           <div class="b">
             <h3>마트 소트 : 굿즈 퍼즐</h3>
             <p>Google Play 출시·라이브 3매치 퍼즐. 클라이언트 단독 개발. 맵 에디터·Addressables·ScriptableObject 레벨 데이터.</p>
             <div class="t">Unity · C#</div>
-            <div class="links">
-              <a href="https://github.com/jia-lio/TripleSort_Portfolio" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://play.google.com/store/apps/details?id=com.superbox.aos.triplesort" target="_blank" rel="noopener">Play 스토어 ↗</a>
-            </div>
           </div>
-        </a>
-        <a class="pc" href="https://github.com/jia-lio/Forced_Portfolio" target="_blank" rel="noopener">
-          <div class="thumb">Forced : 3D 호러</div>
+        </div>
+        <div class="pc" data-key="forced">
+          <div class="thumb"><img src="shots/forced-1.jpg" alt="Forced 스크린샷" loading="lazy"></div>
           <div class="b">
             <h3>Forced : 3D 호러</h3>
             <p>챕터 기반 3D 호러 게임. 컷씬 시스템·3개국어 현지화·원자적 세이브·커스텀 DI·매니저 프레임워크 16종 설계.</p>
             <div class="t">Unity 6 · URP</div>
-            <div class="links">
-              <a href="https://github.com/jia-lio/Forced_Portfolio" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="https://youtu.be/MmZkdEGaGro" target="_blank" rel="noopener">영상 ↗</a>
-            </div>
           </div>
-        </a>
-        <div class="pc">
-          <div class="thumb">방치형 라이브 3종</div>
+        </div>
+        <div class="pc" data-key="idle">
+          <div class="thumb"><img src="shots/idle-tiny.jpg" alt="방치형 라이브 스크린샷" loading="lazy"></div>
           <div class="b">
             <h3>방치형 라이브 서비스 3종</h3>
             <p>타이니 퀘스트·히어로 원정대·궁수 추적자 키우기. 스킨 시스템, 신규 뽑기 콘텐츠, 반복 조작 자동화 편의 기능 설계·운영.</p>
             <div class="t">Unity · C#</div>
           </div>
         </div>
-        <div class="pc">
+        <div class="pc" data-key="cocos">
           <div class="thumb">Cocos 멀티 플랫폼</div>
           <div class="b">
             <h3>Cocos 캐주얼 10종+</h3>
@@ -224,13 +262,6 @@
         </div>
       </div>
       <div class="item">
-        <div class="when">2018.03 — 2019.03</div>
-        <div>
-          <div class="co">SGA 서울게임아카데미 · C++ 기초</div>
-          <div class="desc">C++ 기초 과정 수료.</div>
-        </div>
-      </div>
-      <div class="item">
         <div class="when">2014.03 — 2017.02</div>
         <div>
           <div class="co">부산과학기술대학교 · 화학공학과</div>
@@ -250,5 +281,267 @@
     </section>
   </main>
 </div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" data-close aria-label="닫기">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const PROJECTS = {
+    triplesort: {
+      title: "마트 소트 : 굿즈 퍼즐",
+      sub: "Google Play 출시 · 라이브 서비스 중 (퍼블리셔: 슈퍼박스)",
+      shots: ["shots/mart-1.jpg","shots/mart-2.jpg","shots/mart-3.jpg","shots/mart-editor.jpg"],
+      meta: [
+        {k:"기간", v:"2024.12 – 2025.05"},
+        {k:"인원", v:"클라이언트 1명(본인) · 그래픽 1명 · 기획 1명"},
+        {k:"플랫폼", v:"Google Play (라이브 서비스 중)"}
+      ],
+      features: [
+        "터치로 상품 교환·매치 감지",
+        "연속 매치 로직·콤보 이펙트",
+        "스테이지 기반 레벨 구조",
+        "Addressables 경량 리소스 로딩",
+        "ScriptableObject 레벨 데이터"
+      ],
+      tags: ["Unity","C#","Zenject","UniTask","DoTween","Addressables","ScriptableObject","TextMeshPro"],
+      desc: [
+        "상자 속 상품들을 정리하는 3매치 퍼즐 게임입니다. 같은 아이템 3개를 연결하면 매치가 성립하고, 다양한 콤보 효과와 애니메이션이 발생합니다. 클라이언트 전 영역을 단독으로 개발했습니다."
+      ],
+      caseStudy: [
+        {
+          title: "기획자용 맵 에디터",
+          lead: "프로그래머 개입 없이 기획자가 직접 스테이지를 만드는 커스텀 에디터",
+          problem: "매치 퍼즐은 재미를 위해 스테이지가 수백 개 필요합니다. 스테이지마다 프로그래머가 좌표·기믹을 코드로 넣으면 기획 반복 주기가 느려지고 병목이 됩니다. 기획자가 직접 맵을 구성하고 그 자리에서 테스트할 수 있어야 했습니다.",
+          result: "기획자가 프로그래머 없이 스테이지를 만들고 검증하게 되어, 실제로 100개 이상의 스테이지 제작으로 이어졌습니다.",
+          solve: [
+            {k:"커스텀 에디터", v:"기믹 배치·하드모드 체크 등 기획 편의 기능 제공"},
+            {k:"제작 자립", v:"프로그래머 개입 없이 기획자가 스테이지 100개 이상 제작"},
+            {k:"즉시 테스트", v:"에디터에서 바로 플레이·검증 가능"}
+          ],
+          shot: "shots/mart-editor.jpg"
+        },
+        {
+          title: "Addressables 리소스 경량화",
+          lead: "초기 설계부터 사용 시점 로딩으로 메모리를 최적화",
+          problem: "모바일 캐주얼은 저사양 기기 비중이 커서 메모리 여유가 적습니다. 모든 리소스를 시작 시 올리면 메모리 압박과 로딩 지연이 생깁니다. 출시 후 콘텐츠가 늘어도 견디도록 초기부터 로딩 구조를 잡아야 했습니다.",
+          result: "필요한 순간에만 리소스를 올리고 해제해, 초기 메모리 사용을 낮추고 콘텐츠 추가에도 유연한 구조를 확보했습니다.",
+          solve: [
+            {k:"사용 시점 로딩", v:"Addressables로 필요할 때 로드해 초기 메모리 절감"},
+            {k:"메모리 관리", v:"사용이 끝난 리소스를 해제하는 구조를 초기 설계에 반영"}
+          ],
+          ph: "Addressables 그룹 설정 또는 로딩 구조 스크린샷"
+        },
+        {
+          title: "매치 로직과 연출",
+          lead: "3매치 판정·콤보 연출과 ScriptableObject 레벨 데이터",
+          problem: "터치로 아이템을 옮길 때 매치 판정이 즉각적이고 정확해야 하며, 연속 매치·콤보가 자연스럽게 이어져야 손맛이 납니다. 동시에 스테이지 수치는 기획이 쉽게 바꿀 수 있도록 데이터로 분리해야 했습니다.",
+          result: "터치–판정–연출이 매끄럽게 이어지는 플레이 감을 만들고, 스테이지 데이터를 ScriptableObject로 분리해 수치 수정이 쉬워졌습니다.",
+          solve: [
+            {k:"매치 판정", v:"터치 교환·매치 감지, 연속 매치 로직"},
+            {k:"연출", v:"콤보 이펙트·애니메이션"},
+            {k:"데이터", v:"ScriptableObject 기반 레벨 데이터 관리"}
+          ],
+          shot: "shots/mart-1.jpg",
+          shotClass: "sm"
+        }
+      ],
+      links: [
+        {label:"GitHub ↗", url:"https://github.com/jia-lio/TripleSort_Portfolio"},
+        {label:"Play 스토어 ↗", url:"https://play.google.com/store/apps/details?id=com.superbox.aos.triplesort"}
+      ]
+    },
+    forced: {
+      title: "Forced : 3D 호러",
+      sub: "팀 프로젝트 (Unity 6 / URP) · 클라이언트 2명, 기획 2명, 아트 4명",
+      shots: ["shots/forced-1.jpg","shots/forced-2.jpg","shots/forced-3.jpg"],
+      meta: [
+        {k:"기간", v:"2025.06 – 2025.11"},
+        {k:"인원", v:"클라이언트 2명 · 기획 2명 · 아트 4명"},
+        {k:"엔진", v:"Unity 6 · URP"}
+      ],
+      features: [
+        "챕터 기반 레벨 디자인",
+        "몬스터 AI",
+        "컷씬 연출",
+        "3개국어(KR/EN/JA) 현지화",
+        "원자적 세이브 시스템"
+      ],
+      tags: ["Unity 6","URP","C#","커스텀 DI","현지화","세이브 시스템"],
+      desc: [
+        "어둠 속을 탐험하는 3D 호러 게임입니다. 챕터 기반 레벨 디자인과 몬스터 AI, 컷씬 연출이 어우러진 게임입니다.",
+        "공백기 자기주도 팀 프로젝트로, 세이브·현지화·DI·매니저 등 공통 인프라의 설계를 담당했습니다."
+      ],
+      caseStudy: [
+        {
+          title: "크래시에도 안전한 원자적 세이브 시스템",
+          lead: "임시 파일 + File.Replace로, 쓰기 중 크래시에도 세이브가 깨지지 않는 저장 구조",
+          problem: "호러 게임은 몰입 중 강제종료·크래시 위험이 큽니다. 세이브를 파일에 직접 덮어쓰다 중간에 멈추면 파일이 반쯤 쓰인 채로 손상돼 유저가 진행을 통째로 잃을 수 있습니다. 또 업데이트로 세이브 구조가 바뀌면 기존 유저의 세이브를 못 읽는 문제도 막아야 했습니다.",
+          result: "저장 중 크래시가 나도 직전 세이브가 그대로 보존되고, 필드가 추가된 새 버전에서도 구버전 세이브를 깨지 않고 읽어 들입니다.",
+          solve: [
+            {k:"원자적 교체", v:"임시 파일에 쓴 뒤 File.Replace로 교체 — 쓰기 중 크래시에도 기존 세이브 무손상"},
+            {k:"저장 범위 분리", v:"IUserSaveable / IChapterSaveable로 유저·챕터 단위 저장 분리"},
+            {k:"결합도 최소화", v:"저장 대상 오브젝트가 스스로 등록 — 중앙이 일일이 참조하지 않음"},
+            {k:"하위호환", v:"PopulateObject로 필드 추가 시 구버전 세이브도 로드"}
+          ],
+          ph: "세이브 파일 구조 또는 저장 로직 코드 스크린샷"
+        },
+        {
+          title: "reflection 기반 커스텀 DI",
+          lead: "외부 프레임워크 없이, 캐싱으로 리플렉션 비용을 없앤 경량 의존성 주입",
+          problem: "매니저·시스템이 늘어나면 서로를 수동으로 연결해야 해서 결합도가 높아지고, 참조를 잘못 연결하면 추적이 어렵습니다. 외부 DI는 학습·빌드 비용이 있어, 프로젝트에 맞는 가벼운 주입 체계를 직접 만들고 싶었습니다.",
+          result: "의존성을 선언만 하면 자동으로 주입돼 연결 코드가 사라졌고, FieldInfo 캐싱으로 reflection의 반복 비용 없이 가볍게 동작합니다.",
+          solve: [
+            {k:"자동 주입", v:"[Inject] 어트리뷰트 + reflection으로 필드 자동 주입"},
+            {k:"캐싱 최적화", v:"타입별 FieldInfo를 최초 1회만 캐싱해 반복 리플렉션 비용 제거"}
+          ],
+          ph: "[Inject] 사용 코드 또는 DI 컨테이너 구조 스크린샷"
+        },
+        {
+          title: "매니저 프레임워크 (16종)",
+          lead: "16종 매니저의 생명주기를 통일하고 Update 호출 오버헤드를 제거",
+          problem: "매니저가 16종까지 늘어나면 각자 MonoBehaviour로 Update를 돌리게 되는데, Update 호출 하나하나가 엔진–스크립트 경계를 넘나들어 개수가 많아질수록 오버헤드가 쌓입니다. 초기화·갱신 순서도 매니저마다 제각각이면 버그가 생기기 쉽습니다.",
+          result: "모든 매니저가 같은 생명주기 규격을 따르고, Update는 단일 루프에서 한 번만 돌아 호출 오버헤드를 줄였습니다.",
+          solve: [
+            {k:"생명주기 규격화", v:"ISubManager 인터페이스로 매니저 16종의 생명주기 통일"},
+            {k:"Update 통합", v:"단일 루프 Manual Update로 개별 MonoBehaviour.Update 호출 제거"}
+          ],
+          ph: "ISubManager 인터페이스 또는 매니저 구조도 스크린샷"
+        },
+        {
+          title: "엑셀 기반 3개국어 현지화",
+          lead: "엑셀 테이블 기반 다국어, 런타임 전환과 키 폴백",
+          problem: "텍스트가 코드 곳곳에 흩어져 있으면 번역·수정이 어렵고, 시스템 언어에 맞춰 런타임에 바꾸기도 힘듭니다. 번역이 빠진 키가 있으면 빈 화면이 뜨는 것도 막아야 했습니다.",
+          result: "텍스트를 엑셀에서 일괄 관리하고 실행 중 언어를 바꿀 수 있으며, 번역이 없어도 영어나 키 이름으로 폴백해 빈 화면이 생기지 않습니다.",
+          solve: [
+            {k:"데이터 변환", v:"xlsx 로컬라이징 테이블을 ScriptableObject로 변환"},
+            {k:"자동 감지", v:"시스템 언어 자동 감지(KR/EN/JA) 및 런타임 전환"},
+            {k:"폴백", v:"키 누락 시 EN → Key 순으로 폴백"}
+          ],
+          ph: "현지화 엑셀 테이블 또는 언어 전환 화면 스크린샷"
+        }
+      ],
+      links: [
+        {label:"GitHub ↗", url:"https://github.com/jia-lio/Forced_Portfolio"},
+        {label:"영상 ↗", url:"https://youtu.be/MmZkdEGaGro"}
+      ]
+    },
+    idle: {
+      title: "방치형 라이브 서비스 3종",
+      sub: "타이니 퀘스트 · 히어로 원정대 · 궁수 추적자 키우기",
+      shots: ["shots/idle-tiny.jpg","shots/idle-hero.jpg","shots/idle-archer.jpg"],
+      meta: [
+        {k:"기간", v:"2023.09 – 2025.06"},
+        {k:"역할", v:"라이브 서비스 콘텐츠 개발 · 운영"},
+        {k:"플랫폼", v:"모바일 (라이브 서비스)"}
+      ],
+      tags: ["Unity","C#","라이브 서비스"],
+      desc: [
+        "운영 중인 방치형 라이브 게임 3종의 신규 콘텐츠 개발과 라이브 운영을 담당했습니다."
+      ],
+      work: [
+        "타이니 퀘스트 — 코스튬·탈것 스킨 시스템 구현(장착 시 메인 캐릭터에 실시간 반영), 캐릭터 외형 데이터 구조 및 스킨 교체 로직 설계",
+        "히어로 원정대 — 신규 대형 콘텐츠 '신들의 제단' 및 전용 뽑기 확률·연출 구현, 정렬·스테이지 반복 이동 등 편의 시스템 설계",
+        "궁수 추적자 키우기 — 신규 장비·던전·보석 성장 콘텐츠 및 전용 뽑기·탈것 구현, 일괄 합성·무제한 뽑기 등 반복 조작 자동화 편의 시스템",
+        "3종 공통 — 라이브 서비스 운영 대응 및 버그 수정, 주기적 콘텐츠 업데이트"
+      ],
+      links: []
+    },
+    cocos: {
+      title: "Cocos 캐주얼 게임 10종+ 멀티 플랫폼",
+      sub: "hi5games · 카카오톡 게임 · CrazyGames",
+      meta: [
+        {k:"기간", v:"2025.12 – 2026.10"},
+        {k:"역할", v:"안정화 · 리스킨 · 멀티 플랫폼 출시"},
+        {k:"플랫폼", v:"hi5games · 카카오톡 · CrazyGames"}
+      ],
+      tags: ["Cocos Creator","AI 코딩 도구","SDK 연동"],
+      desc: [
+        "AI 코딩 도구를 활용해 Cocos 기반 web-mobile 캐주얼 게임 10종 이상을 안정화·리스킨해 멀티 플랫폼에 출시했습니다."
+      ],
+      work: [
+        "Cocos 기반 캐주얼 게임 10종 이상의 버그·이슈를 수정해 안정화한 뒤 리스킨하여 hi5games 출시",
+        "일부를 카카오톡 게임 규격으로 재수정·출시, 2종은 CrazyGames 출시 — 플랫폼별 규격 대응·이식",
+        "Facebook·TikTok SDK 연동 (설치 어트리뷰션·이벤트 트래킹)"
+      ],
+      links: []
+    }
+  };
+
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modal-content');
+
+  function render(p){
+    const meta = (p.meta && p.meta.length)
+      ? '<div class="m-meta">' + p.meta.map(m => '<div><span class="mk">' + m.k + '</span><span class="mv">' + m.v + '</span></div>').join('') + '</div>'
+      : '';
+    const desc = p.desc.map(d => '<p class="m-desc">' + d + '</p>').join('');
+    const shots = (p.shots && p.shots.length)
+      ? '<div class="m-shots">' + p.shots.map(s => '<img src="' + s + '" alt="" loading="lazy">').join('') + '</div>'
+      : '';
+    const features = (p.features && p.features.length)
+      ? '<div class="m-h">주요 기능</div><ul class="m-work">' + p.features.map(f => '<li>' + f + '</li>').join('') + '</ul>'
+      : '';
+    const work = (p.work && p.work.length)
+      ? '<div class="m-h">담당 업무</div><ul class="m-work">' + p.work.map(w => '<li>' + w + '</li>').join('') + '</ul>'
+      : '';
+    const cases = (p.caseStudy && p.caseStudy.length)
+      ? p.caseStudy.map((s, i) => {
+          const items = s.solve.map(it => '<div class="cs-item"><span class="ck">' + it.k + '</span><span class="cv">' + it.v + '</span></div>').join('');
+          const media = s.shot
+            ? '<div class="cs-shot' + (s.shotClass ? ' ' + s.shotClass : '') + '"><img src="' + s.shot + '" alt="" loading="lazy"></div>'
+            : '<div class="cs-ph">' + s.ph + '</div>';
+          const result = s.result ? '<div class="cs-result">' + s.result + '</div>' : '';
+          return '<section class="m-case">'
+            + '<div class="cs-title">' + (i + 1) + '. ' + s.title + '</div>'
+            + '<div class="cs-lead">' + s.lead + '</div>'
+            + '<p class="cs-problem">' + s.problem + '</p>'
+            + result
+            + '<div class="cs-body"><div class="cs-solve"><div class="cs-h">해결 방법</div>' + items + '</div>' + media + '</div>'
+            + '</section>';
+        }).join('')
+      : '';
+    const chips = '<div class="m-h">사용 기술</div><div class="chips">' + p.tags.map(t => '<span class="chip">' + t + '</span>').join('') + '</div>';
+    const links = p.links.length
+      ? '<div class="m-links">' + p.links.map(l => '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + '</a>').join('') + '</div>'
+      : '';
+    return '<h3 class="m-title" id="modal-title">' + p.title + '</h3>'
+      + '<p class="m-sub">' + p.sub + '</p>'
+      + meta
+      + desc
+      + shots
+      + features
+      + cases
+      + work
+      + chips
+      + links;
+  }
+
+  function open(key){
+    const p = PROJECTS[key];
+    if(!p) return;
+    content.innerHTML = render(p);
+    content.parentElement.scrollTop = 0;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close(){
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.pc[data-key]').forEach(card => {
+    card.addEventListener('click', () => open(card.dataset.key));
+  });
+  modal.addEventListener('click', e => { if(e.target.hasAttribute('data-close')) close(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !modal.hidden) close(); });
+})();
+</script>
 </body>
 </html>
