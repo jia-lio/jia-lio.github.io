@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>jia — Unity 클라이언트 개발자</title>
-<meta name="description" content="Unity 클라이언트 개발자 jia의 포트폴리오" />
+<title>전지아 — Unity 클라이언트 개발자</title>
+<meta name="description" content="Unity 클라이언트 개발자 전지아(jia)의 포트폴리오 — 모바일 게임 클라이언트 개발·라이브 서비스 운영" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" as="style" crossorigin
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
@@ -54,7 +54,7 @@
   .chip{background:var(--panel);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-weight:600;font-size:.92rem}
   .chip:hover{border-color:var(--sky);color:var(--sky)}
 
-  .item{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:22px;border-radius:14px;transition:background .15s,border-color .15s;border:1px solid transparent;margin:0 -22px 8px}
+  .item{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:22px;border-radius:14px;transition:background .15s,border-color .15s;border:1px solid transparent;margin:0 -22px 8px}
   .item:hover{background:rgba(56,189,248,.04);border-color:var(--line)}
   .item .when{color:var(--muted);font-size:.84rem;font-weight:600;padding-top:3px}
   .item .co{font-size:1.15rem;font-weight:700}
@@ -64,12 +64,12 @@
   @media(max-width:560px){.item{grid-template-columns:1fr;gap:4px}}
 
   .pg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .pc{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,border-color .15s}
+  .pc{display:block;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,border-color .15s}
   .pc:hover{transform:translateY(-3px);border-color:var(--sky)}
-  .pc img{width:100%;height:120px;object-fit:cover}
-  .pc .b{padding:16px}.pc h3{font-size:1rem}.pc p{color:var(--muted);font-size:.88rem;margin-top:5px}
+  .pc .thumb{height:120px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;letter-spacing:.02em;color:#cfe4ff;background:linear-gradient(135deg,#0e1526,#13203a)}
+  .pc .b{padding:16px}.pc h3{font-size:1rem;color:var(--fg)}.pc p{color:var(--muted);font-size:.88rem;margin-top:5px}
   .pc .t{margin-top:10px;font-size:.74rem;color:var(--sky);font-weight:700}
-  .sample{font-size:.7rem;color:var(--sky);background:rgba(56,189,248,.08);border:1px solid var(--line);padding:3px 10px;border-radius:999px;font-weight:600}
+  .pc .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;font-weight:700}
   @media(max-width:560px){.pg{grid-template-columns:1fr}}
 
   .contact-list{list-style:none;font-size:1.05rem}
@@ -93,16 +93,17 @@
 <div class="layout">
   <!-- LEFT (sticky) -->
   <aside class="left">
-    <img class="photo" src="https://placehold.co/120x146/0e1526/38bdf8?text=PHOTO" alt="프로필 사진 자리" />
+    <img class="photo" src="profile.jpg" alt="전지아 프로필 사진" />
     <span class="tag">Unity Client Developer</span>
     <h1>jia<span class="g">.</span></h1>
-    <div class="role">Unity 클라이언트 개발자</div>
-    <p class="lead">C#과 Unity로 모바일 게임 클라이언트를 만들어온 개발자입니다.</p>
+    <div class="role">전지아 · Unity 클라이언트 개발자</div>
+    <p class="lead">C#과 Unity로 모바일 게임 클라이언트를 만들어온 개발자입니다. 경력 2년 6개월.</p>
     <nav class="snav">
       <a href="#about"><span class="bar"></span>About</a>
       <a href="#skills"><span class="bar"></span>Skills</a>
       <a href="#work"><span class="bar"></span>Experience</a>
       <a href="#projects"><span class="bar"></span>Projects</a>
+      <a href="#education"><span class="bar"></span>Education</a>
       <a href="#contact"><span class="bar"></span>Contact</a>
     </nav>
     <div class="socials">
@@ -115,44 +116,126 @@
   <main class="right">
     <section class="block" id="about">
       <h2>About</h2>
-      <p>탄탄한 기본기 위에 안정적이고 효율적인 코드를 지향합니다. 모바일 게임 라이브 서비스 운영과 Cocos·Unity 포팅, 여러 SDK 연동을 경험하며 클라이언트 개발 전반을 다뤘습니다.</p>
+      <p>Unity 기반 모바일 게임 클라이언트 개발자입니다. Google Play 출시작 1종을 클라이언트 단독으로 개발·라이브 운영했고, 서비스가 중단된 프로젝트를 재정비해 재출시했으며, 방치형 라이브 서비스 3종을 운영했습니다. 세이브·현지화 시스템과 커스텀 DI 기반 중앙 매니저 아키텍처를 직접 설계했고, 기획자용 맵 에디터를 만들어 실제 스테이지 100개 이상 제작으로 이어졌습니다. 최근에는 개발 중이던 Unity 슬롯 게임을 중도 인수해 출시했고, AI 코딩 도구로 Cocos 기반 캐주얼 게임 10종 이상을 안정화·리스킨해 멀티 플랫폼에 출시하고 있습니다.</p>
     </section>
 
     <section class="block" id="skills">
       <h2>Skills</h2>
       <div class="chips">
-        <span class="chip">Unity</span><span class="chip">C#</span><span class="chip">C++</span>
-        <span class="chip">Cocos Creator</span><span class="chip">SDK 연동</span><span class="chip">Git</span>
+        <span class="chip">Unity (2D / 3D)</span><span class="chip">C#</span>
+        <span class="chip">UniTask</span><span class="chip">DoTween</span>
+        <span class="chip">Addressables</span><span class="chip">VContainer</span>
+        <span class="chip">ScriptableObject</span><span class="chip">JSON 세이브</span>
+        <span class="chip">현지화 (I2 · 엑셀)</span><span class="chip">Firebase</span>
+        <span class="chip">AppLovin MAX</span><span class="chip">AppsFlyer</span>
+        <span class="chip">Unity IAP / Ads</span><span class="chip">SDK 연동 (카카오톡 · Facebook · TikTok)</span>
+        <span class="chip">Cocos Creator</span><span class="chip">AI 코딩 도구</span><span class="chip">Git</span>
       </div>
     </section>
 
     <section class="block" id="work">
       <h2>Experience</h2>
       <div class="item">
-        <div class="when">기간 입력</div>
+        <div class="when">2025.12 — 2026.10</div>
         <div>
-          <div class="co">타이니셀 · Unity 클라이언트</div>
-          <div class="desc">Cocos·Unity 포팅 및 여러 SDK 연동</div>
-          <div class="stack"><span>Cocos</span><span>Unity</span><span>C#</span><span>SDK</span></div>
+          <div class="co">타이니셀 · 클라이언트 프로그래머</div>
+          <div class="desc">Unity 모바일 스토리 슬롯 게임을 중도 인수해 출시까지 완수. AI 코딩 도구로 Cocos 기반 캐주얼 게임 10종 이상을 안정화·리스킨해 hi5games·카카오톡·CrazyGames에 멀티 플랫폼 출시. Facebook·TikTok SDK 연동.</div>
+          <div class="stack"><span>Unity</span><span>Cocos Creator</span><span>C#</span><span>SDK 연동</span><span>AI 코딩 도구</span></div>
         </div>
       </div>
       <div class="item">
-        <div class="when">기간 입력</div>
+        <div class="when">2023.09 — 2025.06</div>
         <div>
-          <div class="co">슈퍼에이트 · Unity 클라이언트</div>
-          <div class="desc">Unity 모바일 게임 클라이언트 제작 및 라이브 서비스</div>
-          <div class="stack"><span>Unity</span><span>C#</span><span>Live Service</span></div>
+          <div class="co">슈퍼히트 · 클라이언트 프로그래머</div>
+          <div class="desc">3매치 퍼즐 '마트 소트 : 굿즈 퍼즐'을 클라이언트 단독 개발, Google Play 출시·라이브 운영. 기획자용 맵 에디터로 스테이지 100개 이상 제작. 방치형 라이브 게임 3종(타이니 퀘스트·히어로 원정대·궁수 추적자 키우기) 콘텐츠 개발·운영.</div>
+          <div class="stack"><span>Unity</span><span>C#</span><span>Zenject</span><span>UniTask</span><span>DoTween</span><span>Addressables</span><span>Firebase</span></div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2025.06 — 2025.11</div>
+        <div>
+          <div class="co">Forced · 3D 호러 (팀 프로젝트)</div>
+          <div class="desc">공백기 자기주도 팀 프로젝트 (Unity 6 / URP, 클라이언트 2명). 컷씬 시스템·3개국어 현지화·원자적 세이브 시스템·커스텀 DI·매니저 프레임워크 16종 설계 담당.</div>
+          <div class="stack"><span>Unity 6</span><span>URP</span><span>C#</span><span>커스텀 DI</span></div>
         </div>
       </div>
     </section>
 
     <section class="block" id="projects">
-      <h2>Projects <span class="sample">예시 — 교체</span></h2>
+      <h2>Projects</h2>
       <div class="pg">
-        <div class="pc"><img src="https://placehold.co/400x200/0e1526/38bdf8?text=Defense+Game"><div class="b"><h3>모바일 디펜스 게임</h3><p>웨이브·타워 배치 시스템, 세이브/로드.</p><div class="t">Unity · C#</div></div></div>
-        <div class="pc"><img src="https://placehold.co/400x200/111a30/3b82f6?text=In-Game+UI"><div class="b"><h3>인게임 UI 시스템</h3><p>인벤토리·상점·툴팁 UI 프레임워크.</p><div class="t">Unity · C#</div></div></div>
-        <div class="pc"><img src="https://placehold.co/400x200/0e1526/38bdf8?text=Data+Structures"><div class="b"><h3>자료구조·알고리즘</h3><p>AI 없이 직접 구현한 링크드리스트·스택·정렬.</p><div class="t">C++</div></div></div>
-        <div class="pc"><img src="https://placehold.co/400x200/111a30/3b82f6?text=Project"><div class="b"><h3>프로젝트 추가</h3><p>여기에 더 넣으면 돼요.</p><div class="t">—</div></div></div>
+        <a class="pc" href="https://github.com/jia-lio/TripleSort_Portfolio" target="_blank" rel="noopener">
+          <div class="thumb">마트 소트 : 굿즈 퍼즐</div>
+          <div class="b">
+            <h3>마트 소트 : 굿즈 퍼즐</h3>
+            <p>Google Play 출시·라이브 3매치 퍼즐. 클라이언트 단독 개발. 맵 에디터·Addressables·ScriptableObject 레벨 데이터.</p>
+            <div class="t">Unity · C#</div>
+            <div class="links">
+              <a href="https://github.com/jia-lio/TripleSort_Portfolio" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://play.google.com/store/apps/details?id=com.superbox.aos.triplesort" target="_blank" rel="noopener">Play 스토어 ↗</a>
+            </div>
+          </div>
+        </a>
+        <a class="pc" href="https://github.com/jia-lio/Forced_Portfolio" target="_blank" rel="noopener">
+          <div class="thumb">Forced : 3D 호러</div>
+          <div class="b">
+            <h3>Forced : 3D 호러</h3>
+            <p>챕터 기반 3D 호러 게임. 컷씬 시스템·3개국어 현지화·원자적 세이브·커스텀 DI·매니저 프레임워크 16종 설계.</p>
+            <div class="t">Unity 6 · URP</div>
+            <div class="links">
+              <a href="https://github.com/jia-lio/Forced_Portfolio" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://youtu.be/MmZkdEGaGro" target="_blank" rel="noopener">영상 ↗</a>
+            </div>
+          </div>
+        </a>
+        <div class="pc">
+          <div class="thumb">방치형 라이브 3종</div>
+          <div class="b">
+            <h3>방치형 라이브 서비스 3종</h3>
+            <p>타이니 퀘스트·히어로 원정대·궁수 추적자 키우기. 스킨 시스템, 신규 뽑기 콘텐츠, 반복 조작 자동화 편의 기능 설계·운영.</p>
+            <div class="t">Unity · C#</div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="thumb">Cocos 멀티 플랫폼</div>
+          <div class="b">
+            <h3>Cocos 캐주얼 10종+</h3>
+            <p>AI 코딩 도구로 web-mobile 캐주얼 게임 10종 이상 안정화·리스킨. hi5games·카카오톡·CrazyGames 멀티 플랫폼 출시.</p>
+            <div class="t">Cocos Creator</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="education">
+      <h2>Education</h2>
+      <div class="item">
+        <div class="when">2024.03 — 재학</div>
+        <div>
+          <div class="co">서울사이버대학교 · 컴퓨터공학과</div>
+          <div class="desc">2학년 편입, 현재 4학년 재학 중.</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2022.12 — 2023.05</div>
+        <div>
+          <div class="co">에티버스 러닝 · K-Digital Training</div>
+          <div class="desc">리얼타임 엔진을 활용한 실감형 콘텐츠 개발자 양성 과정 (고용노동부). 개인·팀 프로젝트 협업 경험.</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2018.03 — 2019.03</div>
+        <div>
+          <div class="co">SGA 서울게임아카데미 · C++ 기초</div>
+          <div class="desc">C++ 기초 과정 수료.</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="when">2014.03 — 2017.02</div>
+        <div>
+          <div class="co">부산과학기술대학교 · 화학공학과</div>
+          <div class="desc">졸업.</div>
+        </div>
       </div>
     </section>
 
@@ -163,7 +246,7 @@
         <li><span class="k">GitHub</span><a href="https://github.com/jia-lio" target="_blank" rel="noopener">github.com/jia-lio</a></li>
         <li><span class="k">지역</span><span>경기 부천</span></li>
       </ul>
-      <div class="foot">© 2026 jia · jia-lio.github.io</div>
+      <div class="foot">© 2026 전지아 · jia-lio.github.io</div>
     </section>
   </main>
 </div>
